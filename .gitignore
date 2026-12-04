@@ -1,0 +1,7 @@
+/captures/
+/data/
+/output/
+*.ply
+*.splat
+*.spz
+*.ksplat
