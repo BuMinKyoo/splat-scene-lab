@@ -1,6 +1,8 @@
 /captures/
 /data/
 /output/
+/training/gaussian-splatting/output/
+__pycache__/
 *.ply
 *.splat
 *.spz
