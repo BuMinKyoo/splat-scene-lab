@@ -78,6 +78,10 @@ class OptimizationParams(ParamGroup):
         self.position_lr_final = 0.0000016
         self.position_lr_delay_mult = 0.01
         self.position_lr_max_steps = 30_000
+        self.position_lr_schedule = "exponential"
+        self.position_lr_warmup_steps = 1000
+        self.position_lr_hold_steps = 2000
+        self.position_lr_start_mult = 0.1
         self.feature_lr = 0.0025
         self.opacity_lr = 0.025
         self.scaling_lr = 0.005

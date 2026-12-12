@@ -16,6 +16,7 @@
 - baseline과 Taming 가속 경로의 2,000·10,000회 실사 학습을 같은 조건으로 비교했습니다. [시간·품질·모델 크기 비교](docs/05-실험/공통/공통실험-비교.md#2026-12-12-같은-조건의-실사-장면-비교)
 - code-02의 [가속 렌더러·GLM 소스](training/code-02-taming-3dgs/extensions/diff-gaussian-rasterization/LOCAL.md)와 [Fused SSIM CUDA 소스](training/code-02-taming-3dgs/extensions/fused-ssim/LOCAL.md)를 저장소에서 직접 관리합니다. 기존 환경에서 재빌드·학습·렌더링을 확인했고, 수정 후 사용하는 소스·바이너리 해시를 기록합니다.
 - 기존 네 PLY의 LPIPS와 표준·가속 렌더러 속도를 비교했습니다. 세 노트북에서 평가 JSON의 표·그래프를 볼 수 있습니다. [PLY 품질·속도 결과](docs/05-실험/공통/0001-ply-lpips와-렌더링-성능-비교.md)
+- code-02의 위치 학습률 감소와 증가·유지·감소를 각각 10,000회 비교했습니다. 이번 한 장면·seed 0 실행에서 새 방식은 PSNR +0.82 dB, 가우시안 수 +8.01%, 학습 시간 +9.78%였습니다. [실험 조건·사진별 차이·해석](docs/05-실험/code-02-taming-3dgs/0004-위치-학습률-스케줄-비교.md)
 - 눈높이 자유 이동, 충돌과 카메라 경로 재생은 후속 구현 항목입니다.
 
 ## 문서 목차

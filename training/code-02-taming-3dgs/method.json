@@ -12,6 +12,7 @@
     "losses.csv training/evaluation metrics",
     "run_info.json code hash and effective options",
     "vendored Fused SSIM with source/build verification and CUDA binary hash",
-    "vendored accelerated rasterizer and GLM with build provenance and startup checks"
+    "vendored accelerated rasterizer and GLM with build provenance and startup checks",
+    "optional position LR warmup/hold/decay schedule with recorded per-step rates"
   ]
 }

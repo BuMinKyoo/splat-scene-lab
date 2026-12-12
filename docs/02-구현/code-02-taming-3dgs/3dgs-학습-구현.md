@@ -34,3 +34,11 @@
 - [검증 도구](../../../tools/checks/check-rasterizer.py)는 두 입력의 렌더·깊이·기울기와 Sparse Adam 마스크 갱신을 검사하고 이전 설치본 참조와 대조할 수 있다. CUDA·GLM 재빌드 누락도 확인한다.
 
 기존 환경에서 레포 소스로 재빌드했고 이전 설치본의 두 참조 입력과 동일한 출력·기울기를 확인했다. 실제 방 데이터의 짧은 학습과 기존 PLY 렌더링도 통과했다. [code-02 구현 0002](작업기록/0002-가속-렌더러-소스-반입.md) · [code-02 검증 0002](../../03-테스트/code-02-taming-3dgs/검증기록/0002-가속-렌더러-빌드-검증.md)
+
+## 위치 학습률 스케줄
+
+[lr_schedules.py](../../../training/code-02-taming-3dgs/utils/lr_schedules.py)의 `get_position_lr_func`에서 기존 감소와 증가·유지·감소를 선택한다. `arguments/__init__.py`에 선택 옵션·기간·시작 비율을 추가했고 `GaussianModel.training_setup`에서 위치 스케줄을 연결한다. 기본 감소 경로는 기존 `get_expon_lr_func`를 그대로 반환한다.
+
+선택한 옵션은 기존 `run_info.json.optimization`에 자동으로 기록된다. 학습 루프가 매 반복 반환받는 실제 위치 학습률은 기존 CSV 필드에 기록하므로 공통 분석 노트북은 CSV에서 새 곡선을 읽을 수 있다. CUDA 소스와 빌드는 변경하지 않는다.
+
+[check-lr-schedules.py](../../../tools/checks/check-lr-schedules.py)는 기존 방식의 일치, 구간 경계·연속성·증가/감소, 잘못된 설정 거부와 실제 모델의 위치 그룹만 갱신하는 동작을 확인한다. [code-02 구현 0003](작업기록/0003-위치-학습률-스케줄.md)
