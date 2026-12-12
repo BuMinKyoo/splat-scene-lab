@@ -11,6 +11,7 @@
 ## 현재 상태
 
 - Graphdeco 학습 소스를 저장소에서 직접 관리하며, 공개 Lego 데이터와 실제 방 사진으로 학습 결과를 생성했습니다.
+- 원본 방 사진 82장을 `house_picture/`에 포함합니다. 다른 PC에서도 같은 원본으로 시작할 수 있으며, 사진 준비와 COLMAP 실행 방법은 [공통 실행 안내](docs/04-배포-실행/공통/공통설치와-실행.md#2-colmap-설치와-사진-정합)를 참고합니다.
 - 웹 뷰어의 PLY 렌더링·회전·확대·축소와 Windows SIBR에서 실사 모델 표시를 확인했습니다.
 - 실사 장면의 COLMAP 설정과 학습 횟수별 결과를 비교했고, [2개 비교 노트북](tools/analysis/training-curves-2.ipynb)에서 여러 학습 결과의 PSNR·L1·D-SSIM·Loss·위치 러닝레이트를 전체 요약과 기준 대비 보고서로 비교할 수 있습니다. [3개 비교](tools/analysis/training-curves-3.ipynb) · [다중 비교](tools/analysis/training-curves-multi.ipynb)
 - baseline과 Taming 가속 경로의 2,000·10,000회 실사 학습을 같은 조건으로 비교했습니다. [시간·품질·모델 크기 비교](docs/05-실험/공통/공통실험-비교.md#2026-12-12-같은-조건의-실사-장면-비교)
