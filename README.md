@@ -14,7 +14,7 @@
 - 웹 뷰어의 PLY 렌더링·회전·확대·축소와 Windows SIBR에서 실사 모델 표시를 확인했습니다.
 - 실사 장면의 COLMAP 설정과 학습 횟수별 결과를 비교했고, [2개 비교 노트북](tools/analysis/training-curves-2.ipynb)에서 여러 학습 결과의 PSNR·L1·D-SSIM·Loss·위치 러닝레이트를 전체 요약과 기준 대비 보고서로 비교할 수 있습니다. [3개 비교](tools/analysis/training-curves-3.ipynb) · [다중 비교](tools/analysis/training-curves-multi.ipynb)
 - baseline과 Taming 가속 경로의 2,000·10,000회 실사 학습을 같은 조건으로 비교했습니다. [시간·품질·모델 크기 비교](docs/05-실험/공통/공통실험-비교.md#2026-12-12-같은-조건의-실사-장면-비교)
-- code-02의 [Fused SSIM CUDA 소스](training/code-02-taming-3dgs/extensions/fused-ssim/LOCAL.md)를 저장소에서 직접 관리하며, 수정 후 재빌드하고 실행에 사용한 소스·바이너리 해시를 기록합니다.
+- code-02의 [가속 렌더러·GLM 소스](training/code-02-taming-3dgs/extensions/diff-gaussian-rasterization/LOCAL.md)와 [Fused SSIM CUDA 소스](training/code-02-taming-3dgs/extensions/fused-ssim/LOCAL.md)를 저장소에서 직접 관리합니다. 기존 환경에서 재빌드·학습·렌더링을 확인했고, 수정 후 사용하는 소스·바이너리 해시를 기록합니다.
 - 기존 네 PLY의 LPIPS와 표준·가속 렌더러 속도를 비교했습니다. 세 노트북에서 평가 JSON의 표·그래프를 볼 수 있습니다. [PLY 품질·속도 결과](docs/05-실험/공통/0001-ply-lpips와-렌더링-성능-비교.md)
 - 눈높이 자유 이동, 충돌과 카메라 경로 재생은 후속 구현 항목입니다.
 
@@ -28,7 +28,7 @@
 | [04 공통 배포·실행](docs/04-배포-실행/공통/공통설치와-실행.md) | 환경 준비, COLMAP, 학습·평가, 뷰어와 노트북 실행 |
 | [05 실험](docs/문서-안내.md#실험) | 학습 조건·방법별 결과 비교와 해석 |
 
-[전체 문서 안내](docs/문서-안내.md) · [문서 관리 기준](docs/README.md)
+[전체 문서 안내](docs/문서-안내.md) · [문서 관리 기준](docs/README.md) · [외부 코드 출처·설치 안내](docs/04-배포-실행/공통/외부-코드와-의존성.md)
 
 ## 학습 코드
 

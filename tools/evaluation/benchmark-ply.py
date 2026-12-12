@@ -57,6 +57,10 @@ def main():
     accelerated = hasattr(rasterizer, "SparseGaussianAdam")
     if accelerated != (args.renderer == "accelerated"):
         raise RuntimeError("Wrong rasterizer environment. Select the matching Conda Python.")
+    rasterizer_build = None
+    if accelerated:
+        from utils.rasterizer_provenance import installed_build_info
+        rasterizer_build = installed_build_info()
     run = args.model_path.resolve()
     info_path = run / "run_info.json"
     info = json.loads(info_path.read_text(encoding="utf-8"))
@@ -150,6 +154,7 @@ def main():
             "environment": {"python": sys.executable, "torch": torch.__version__, "torch_cuda": torch.version.cuda,
                             "gpu": torch.cuda.get_device_name(0), "renderer_code": RENDERERS[args.renderer],
                             "rasterizer_commit": method["rasterizer_commit"], "binary_sha256": sha256(native_path),
+                            "rasterizer_build": rasterizer_build,
                             "renderer_source_sha256": sha256(code_root / "gaussian_renderer/__init__.py"),
                             "benchmark_source_sha256": sha256(__file__)},
         }

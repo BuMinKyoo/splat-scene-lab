@@ -15,6 +15,7 @@ import os
 from tqdm import tqdm
 from os import makedirs
 from gaussian_renderer import render
+from utils.rasterizer_provenance import installed_build_info
 import torchvision
 from utils.general_utils import safe_state
 from argparse import ArgumentParser
@@ -46,6 +47,7 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
         torchvision.utils.save_image(gt, os.path.join(gts_path, '{0:05d}'.format(idx) + ".png"))
 
 def render_sets(dataset : ModelParams, iteration : int, pipeline : PipelineParams, skip_train : bool, skip_test : bool, separate_sh: bool):
+    installed_build_info()
     with torch.no_grad():
         gaussians = GaussianModel(dataset.sh_degree)
         scene = Scene(dataset, gaussians, load_iteration=iteration, shuffle=False)

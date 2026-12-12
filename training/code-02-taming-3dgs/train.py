@@ -22,6 +22,7 @@ import sys
 from scene import Scene, GaussianModel
 from utils.general_utils import safe_state, get_expon_lr_func
 from utils.fused_ssim_provenance import installed_build_info
+from utils.rasterizer_provenance import installed_build_info as rasterizer_build_info
 import uuid
 from tqdm import tqdm
 from utils.image_utils import psnr
@@ -65,10 +66,11 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
                     f"Output belongs to {previous_code}. Choose a separate model_path for {CODE_VERSION}."
                 )
 
+    rasterizer_build = rasterizer_build_info()
     fused_ssim_build = installed_build_info() if FUSED_SSIM_AVAILABLE else None
     first_iter = 0
     tb_writer = prepare_output_and_logger(dataset)
-    write_run_info(dataset, opt, pipe, fused_ssim_build)
+    write_run_info(dataset, opt, pipe, fused_ssim_build, rasterizer_build)
     gaussians = GaussianModel(dataset.sh_degree, opt.optimizer_type)
     scene = Scene(dataset, gaussians)
     gaussians.training_setup(opt)
@@ -238,7 +240,7 @@ def training(dataset, opt, pipe, testing_iterations, saving_iterations, checkpoi
                     torch.save((gaussians.capture(), iteration), scene.model_path + "/chkpnt" + str(iteration) + ".pth")
 
 
-def write_run_info(dataset, opt, pipe, fused_ssim_build=None):
+def write_run_info(dataset, opt, pipe, fused_ssim_build=None, rasterizer_build=None):
     source_dir = Path(__file__).resolve().parent
     source_hash = hashlib.sha256()
     for source_file in sorted(source_dir.rglob("*.py")):
@@ -253,6 +255,7 @@ def write_run_info(dataset, opt, pipe, fused_ssim_build=None):
         "torch": torch.__version__,
         "cuda": torch.version.cuda,
         "accelerated_rasterizer": SPARSE_ADAM_AVAILABLE,
+        "rasterizer_build": rasterizer_build,
         "fused_ssim": FUSED_SSIM_AVAILABLE,
         "fused_ssim_build": fused_ssim_build,
         "model": vars(dataset),

@@ -23,3 +23,14 @@
 - [검증 도구](../../../tools/checks/check-fused-ssim.py)는 PyTorch 기준 SSIM과 CUDA 순전파·입력 기울기, 재빌드 누락 감지를 확인한다.
 
 [code-02 구현 0001](작업기록/0001-fused-ssim-소스-반입.md) · [소스 빌드 검증](../../03-테스트/code-02-taming-3dgs/검증기록/0001-fused-ssim-빌드-검증.md)
+
+## 레포 내부 가속 렌더러와 GLM
+
+- [가속 렌더러 소스](../../../training/code-02-taming-3dgs/extensions/diff-gaussian-rasterization/LOCAL.md)에 원본 `3dgs_accel`과 필수 GLM 헤더를 직접 포함했다. 두 원본의 `UPSTREAM.json`과 라이선스를 보존한다.
+- CUDA/C++·헤더·Python 래퍼의 알고리즘은 원본과 같다. 원본 파일의 로컬 변경은 `setup.py`의 빌드 정보 패키징과 `.gitignore`의 생성물 제외다.
+- [재빌드 도구](../../../tools/build/rebuild-rasterizer.py)는 기존 Fused SSIM 빌드 도구의 VS 2022·CUDA 12.4 환경 설정을 재사용한다. 영문 임시 경로에서 컴파일하고 현재 Conda 환경에 설치한다.
+- `utils/rasterizer_provenance.py`는 GLM `.inl`을 포함한 소스와 설치 빌드를 비교한다. 학습·렌더링·가속 PLY 평가 시작 시 한 번 확인한다. 텍스트 해시는 CRLF→LF로 정규화한다.
+- 학습은 출력 폴더 생성 전에 검사를 통과해야 한다. `run_info.json`의 `rasterizer_build`에 빌드 환경과 소스·바이너리 해시를 기록한다. 새 PLY 평가 JSON에도 가속 빌드 정보를 남긴다.
+- [검증 도구](../../../tools/checks/check-rasterizer.py)는 두 입력의 렌더·깊이·기울기와 Sparse Adam 마스크 갱신을 검사하고 이전 설치본 참조와 대조할 수 있다. CUDA·GLM 재빌드 누락도 확인한다.
+
+기존 환경에서 레포 소스로 재빌드했고 이전 설치본의 두 참조 입력과 동일한 출력·기울기를 확인했다. 실제 방 데이터의 짧은 학습과 기존 PLY 렌더링도 통과했다. [code-02 구현 0002](작업기록/0002-가속-렌더러-소스-반입.md) · [code-02 검증 0002](../../03-테스트/code-02-taming-3dgs/검증기록/0002-가속-렌더러-빌드-검증.md)

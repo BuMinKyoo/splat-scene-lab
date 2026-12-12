@@ -1,0 +1,9 @@
+build/
+diff_gaussian_rasterization.egg-info/
+dist/
+__pycache__/
+*.pyd
+*.so
+*.obj
+*.o
+diff_gaussian_rasterization/_build_info.json

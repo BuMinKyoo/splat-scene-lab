@@ -1,0 +1,50 @@
+{
+  "repository": "https://github.com/graphdeco-inria/diff-gaussian-rasterization.git",
+  "branch": "3dgs_accel",
+  "commit": "26ce026ae9d3cfa56a103279b863a9f320c3e555",
+  "imported_on": "2026-12-12",
+  "license_file": "LICENSE.md",
+  "hash_format": "SHA256 of upstream Git blob bytes",
+  "upstream_files_sha256": {
+    ".gitignore": "5cb50fd1077b728ac04ffed37e38f5778e8ee9e7893e616b61c1a6ad7751d600",
+    "CMakeLists.txt": "8fc64ae6030af399b7b9559dea0c68e0aef619dca110e11248cf08ca9e9ad830",
+    "LICENSE.md": "cd5c95b3cfff3acc1bd412420c770f88809331c3db6872df11a970147aa8e81f",
+    "README.md": "c82413c3a880e939f8620208ea919d468b1a89791f9a6cfe4dbbdf71326ba6a8",
+    "conv.cu": "6157b25e85d065ba72e074f0102789691001e59e99c4d944f658d218c77cd96b",
+    "cuda_rasterizer/adam.cu": "c3b279aa85d6b26b1203310a7ce315947ef433bf04ccf5272b500d00327a9041",
+    "cuda_rasterizer/adam.h": "129b2b10c7fa50884431014fbde102359af405fc211f26902e576328b025e031",
+    "cuda_rasterizer/auxiliary.h": "96bc161986ba7730378c3fa04b49b33ae37a88f01a837e8e4d678eff40a67e2c",
+    "cuda_rasterizer/backward.cu": "fdef057a2cbb2287dc1be131c3bc7d092a8fc0d72e08fd8dfb3d3afae06b7b66",
+    "cuda_rasterizer/backward.h": "aaaa6128ab12e03559940a5f3891e5bae662550fbe891f290110c77698aef387",
+    "cuda_rasterizer/config.h": "9d3753e740bd9cdb5af6fbe6b5e2c6bbb2975acc60b8e0cc14b27ebfc5c79830",
+    "cuda_rasterizer/forward.cu": "3d4dbdfd66fb1ce64fa583d3f851ef0b185a2c56c4a33bcb9d903258ecb15a51",
+    "cuda_rasterizer/forward.h": "58dfd720efba0d94d5ae7f0a1de0c87bd942dcb91a9b91549862c87e87fcc507",
+    "cuda_rasterizer/rasterizer.h": "9d82fc9780c709874ec8e938bb2d0a63fbcb62265f8e2e6b4eb9c0c2d5c24c06",
+    "cuda_rasterizer/rasterizer_impl.cu": "5c897be73dbfa387e6edca836cc9abb2a47ee62c1b6df0628ff0fd4c6157bcba",
+    "cuda_rasterizer/rasterizer_impl.h": "44c18fb4628677613af20ca4819bde1e0c10196276c57d34d94ee803d071979d",
+    "diff_gaussian_rasterization/__init__.py": "4a686b40179981a9678df89cf81cbe026978ba67d0560032e35a202a362aa152",
+    "ext.cpp": "fe1f93633cf8452f37e1bd24fc953fe76615b53f07f833504e0b59059ad34703",
+    "rasterize_points.cu": "9a4e7ae1162b6c568da4e595d334043d89d0fb1b57bb9c82fab19e9032743c12",
+    "rasterize_points.h": "b5c7a12a502844f0314e06fa71fd5c8918ea2a7be286ba90c94ed7509fdcc778",
+    "setup.py": "50f8b05ca098630ea015b5145bfff60a6ea01fa9b2c566e7afc58721cd7915ee",
+    "third_party/stbi_image_write.h": "24d110c51536eea49b99b3ef9eb717e3587338358d41b2596d5b1d1c0b0a18b8"
+  },
+  "excluded_files": {
+    ".gitmodules": "GLM is included as real files, without a Git submodule",
+    ".vscode/settings.json": "Upstream editor settings are not build inputs"
+  },
+  "dependencies": [
+    {
+      "name": "GLM",
+      "repository": "https://github.com/g-truc/glm.git",
+      "commit": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+      "path": "third_party/glm",
+      "manifest": "third_party/glm/UPSTREAM.json"
+    }
+  ],
+  "algorithm_modified": false,
+  "local_changes": {
+    "setup.py": "Package generated _build_info.json in the wheel",
+    ".gitignore": "Exclude generated build artifacts and build manifest"
+  }
+}
