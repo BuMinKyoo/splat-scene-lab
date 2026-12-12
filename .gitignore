@@ -1,7 +1,8 @@
 /captures/
 /data/
 /output/
-/training/gaussian-splatting/output/
+/training/code-01-baseline/output/
+/training/code-02-taming-3dgs/output/
 __pycache__/
 *.ply
 *.splat

@@ -1,0 +1,11 @@
+{
+  "code_version": "code-02-taming-3dgs",
+  "upstream_python_commit": "54c035f7834b564019656c3e3fcc3646292f727d",
+  "rasterizer_commit": "26ce026ae9d3cfa56a103279b863a9f320c3e555",
+  "optimizer_default": "sparse_adam",
+  "conda_environment": "gaussian_splatting",
+  "local_changes": [
+    "losses.csv training/evaluation metrics",
+    "run_info.json code hash and effective options"
+  ]
+}

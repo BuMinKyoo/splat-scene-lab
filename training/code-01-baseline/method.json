@@ -1,0 +1,11 @@
+{
+  "code_version": "code-01-baseline",
+  "upstream_python_commit": "54c035f7834b564019656c3e3fcc3646292f727d",
+  "rasterizer_commit": "9c5c2028f6fbee2be239bc4c9421ff894fe4fbe0",
+  "optimizer_default": "default",
+  "conda_environment": "gaussian_splatting_baseline",
+  "local_changes": [
+    "losses.csv training/evaluation metrics",
+    "run_info.json code hash and effective options"
+  ]
+}
