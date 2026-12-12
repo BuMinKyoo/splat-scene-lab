@@ -37,7 +37,7 @@
 
 ## 공통 분석 도구
 
-여러 코드의 학습 결과를 읽는 분석 노트북은 `tools/analysis/`에 둔다. 실행 파일은 기능으로 이름을 정하고, 도구를 만든 과정은 번호가 있는 구현 작업기록으로 연결한다. [학습 곡선 분석](../tools/analysis/training-curves.ipynb)
+여러 코드의 학습 결과를 읽는 분석 노트북은 `tools/analysis/`에 둔다. 실행 파일은 기능으로 이름을 정하고, 도구를 만든 과정은 번호가 있는 구현 작업기록으로 연결한다. [2개 비교](../tools/analysis/training-curves-2.ipynb) · [3개 비교](../tools/analysis/training-curves-3.ipynb) · [다중 비교](../tools/analysis/training-curves-multi.ipynb)
 
 ## 공통 작업기록과 코드별 기록
 
