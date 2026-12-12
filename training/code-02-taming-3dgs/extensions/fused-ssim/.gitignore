@@ -1,0 +1,9 @@
+build/
+fused_ssim.egg-info/
+dist/
+__pycache__/
+*.pyd
+*.so
+*.obj
+*.o
+fused_ssim/_build_info.json

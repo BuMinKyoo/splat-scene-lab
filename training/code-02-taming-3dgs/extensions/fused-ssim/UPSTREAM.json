@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/rahul-goel/fused-ssim.git",
+  "commit": "1272e21a282342e89537159e4bad508b19b34157",
+  "imported_on": "2026-12-12",
+  "license": "MIT",
+  "upstream_files_sha256": {
+    ".gitignore": "db9c99d99682a9ae856e17b2ccfcd3e0e8ed84459195b2c2f3d71ed37218b4dd",
+    "LICENSE": "960e80c53c6a4a53f44bef07c083e2ef8303a099293c38b869b9617d8c722781",
+    "README.md": "73648df277e7874c9bd790375c13f3a8f679a9700c7fc40580b6f00e62c76a47",
+    "ext.cpp": "638638e3f7e5a47abea2b9703d41889fcdd73d760a8a2642328ece16b8d93c1d",
+    "fused_ssim/__init__.py": "528854ba7e40443cd17c89acb7e67bee6115709b1d8c2edafe067adf6660f437",
+    "images/albert.jpg": "855317ee9e69adf8fe7ae6428bf286515baa4afc77fe31a260564998ee8571f8",
+    "images/inference_time.png": "ec2a0f9ef49a2289536c6650f17542a6e73abd295810671303e488731813a193",
+    "images/predicted.jpg": "863c0be5c47667097a98f5af767255f2d571f6a1fe6acd20b0ff9e8902472486",
+    "images/training_time.png": "ac0c555f98187c0691a1bce759cd4b718234da39617382cdc17d2935381a6fa3",
+    "setup.py": "8f0541575e65f1771983dd62a2bf1fc678ebd6c2e0ea3eeceff21554c88eb40e",
+    "ssim.cu": "90313899e715961bd448181be3a82009b808debd11409702e8523a3fbd04658b",
+    "ssim.h": "f18fb421787e0d71b9f7ad3def802732f3d3c648789469cf47b06d5ef5e5e5bb",
+    "tests/genplot.py": "453dc115fef27469bf46479e3856385e21fdc48a8137099129dd0124449829cc",
+    "tests/test.py": "16438b28f2cd7927b9491d30db72b31aed4c8acfa82fdbb2293b3ee10b108419",
+    "tests/train_image.py": "d574d5b9261d80102232a2afbf017443e8592aad7bb2341950dac1e67481e14f"
+  },
+  "local_changes": {
+    "setup.py": "Include the build manifest in the installed wheel.",
+    ".gitignore": "Ignore local build outputs, native binaries, bytecode and generated build manifest."
+  }
+}

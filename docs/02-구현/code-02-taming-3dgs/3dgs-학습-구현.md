@@ -13,3 +13,13 @@
 - 라이선스와 원본 저작권 고지를 유지한다.
 
 [설계](../../01-설계/code-02-taming-3dgs/학습-설계.md) · [실행](../../04-배포-실행/code-02-taming-3dgs/학습과-평가.md) · [검증](../../03-테스트/code-02-taming-3dgs/실행-검증.md)
+
+## 레포 내부 Fused SSIM
+
+- [Fused SSIM 소스](../../../training/code-02-taming-3dgs/extensions/fused-ssim/LOCAL.md)를 코드별 `extensions/`에 직접 포함했다. 원본 커밋은 `1272e21a282342e89537159e4bad508b19b34157`이다.
+- `ssim.cu`, `ssim.h`, `ext.cpp`, Python autograd 래퍼의 연산 내용은 원본 그대로다. `setup.py`에 `_build_info.json`을 wheel에 포함하는 설정을 추가했다.
+- [재빌드 도구](../../../tools/build/rebuild-fused-ssim.py)는 현재 Conda Python, CUDA 12.4, Visual Studio 2022로 영문 임시 경로에서 컴파일한다. 패키지 의존성을 다시 설치하지 않는다.
+- `utils/fused_ssim_provenance.py`는 빌드에 사용한 소스 해시와 현재 소스를 비교한다. 학습은 확인을 통과한 뒤 출력 폴더를 만들며, `run_info.json`에 빌드 정보와 바이너리 해시를 기록한다.
+- [검증 도구](../../../tools/checks/check-fused-ssim.py)는 PyTorch 기준 SSIM과 CUDA 순전파·입력 기울기, 재빌드 누락 감지를 확인한다.
+
+[code-02 구현 0001](작업기록/0001-fused-ssim-소스-반입.md) · [소스 빌드 검증](../../03-테스트/code-02-taming-3dgs/검증기록/0001-fused-ssim-빌드-검증.md)
