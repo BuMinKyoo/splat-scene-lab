@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "dataset_id": "room01-sift4000",
+  "path_placeholders": {
+    "dataset_path": "repository/data/room01-sift4000",
+    "output_path": "fresh directory outside dataset, such as repository/output/room01-sift4000/<run>"
+  },
+  "notes": [
+    "Options copied from six recorded run_info.json files; source/model paths replaced by placeholders.",
+    "Evaluation steps and saved model iterations observed from CSV and saved model directories; not asserted to be the complete original CLI.",
+    "Original source and native build hashes identify historical runs; current source/build can differ.",
+    "Matching inputs and options does not guarantee bitwise deterministic CUDA training."
+  ],
+  "runs": [
+    {
+      "id": "comparison-20261212--code-01-baseline--run-2000",
+      "source_run": "comparison-20261212/code-01-baseline/run-2000",
+      "original_run_info_sha256": "a11a48dc30b79c7a886d467d75601116fce290641424d988330cf8e8bf5082b1",
+      "code_version": "code-01-baseline",
+      "source_sha256": "0d7fe7f42312c5d5abfc304874f3d3d6c01b6e610d45169f5abeffb611564849",
+      "seed": 0,
+      "seed_source": "training/<code>/utils/general_utils.py:safe_state",
+      "model": {
+        "sh_degree": 3,
+        "source_path": "{dataset_path}",
+        "model_path": "{output_path}",
+        "images": "images",
+        "depths": "",
+        "resolution": 4,
+        "white_background": false,
+        "train_test_exp": false,
+        "data_device": "cpu",
+        "eval": true
+      },
+      "optimization": {
+        "iterations": 2000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 0.0000016,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 30000,
+        "feature_lr": 0.0025,
+        "opacity_lr": 0.025,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "exposure_lr_init": 0.01,
+        "exposure_lr_final": 0.001,
+        "exposure_lr_delay_steps": 0,
+        "exposure_lr_delay_mult": 0,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "densification_interval": 100,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 15000,
+        "densify_grad_threshold": 0.0002,
+        "depth_l1_weight_init": 1,
+        "depth_l1_weight_final": 0.01,
+        "random_background": false,
+        "optimizer_type": "default"
+      },
+      "pipeline": {
+        "convert_SHs_python": false,
+        "compute_cov3D_python": false,
+        "debug": false,
+        "antialiasing": false
+      },
+      "observed_evaluation_iterations": [
+        500,
+        1000,
+        2000
+      ],
+      "saved_model_iterations": [
+        2000
+      ],
+      "environment": {
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1",
+        "accelerated_rasterizer": false,
+        "fused_ssim": false
+      }
+    },
+    {
+      "id": "comparison-20261212--code-01-baseline--run-10000",
+      "source_run": "comparison-20261212/code-01-baseline/run-10000",
+      "original_run_info_sha256": "9ddfd90ca2d4991af40c2e97926b2d2f9d44c8516b3ae9940bfce5636d7c22b7",
+      "code_version": "code-01-baseline",
+      "source_sha256": "0d7fe7f42312c5d5abfc304874f3d3d6c01b6e610d45169f5abeffb611564849",
+      "seed": 0,
+      "seed_source": "training/<code>/utils/general_utils.py:safe_state",
+      "model": {
+        "sh_degree": 3,
+        "source_path": "{dataset_path}",
+        "model_path": "{output_path}",
+        "images": "images",
+        "depths": "",
+        "resolution": 4,
+        "white_background": false,
+        "train_test_exp": false,
+        "data_device": "cpu",
+        "eval": true
+      },
+      "optimization": {
+        "iterations": 10000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 0.0000016,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 30000,
+        "feature_lr": 0.0025,
+        "opacity_lr": 0.025,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "exposure_lr_init": 0.01,
+        "exposure_lr_final": 0.001,
+        "exposure_lr_delay_steps": 0,
+        "exposure_lr_delay_mult": 0,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "densification_interval": 100,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 15000,
+        "densify_grad_threshold": 0.0002,
+        "depth_l1_weight_init": 1,
+        "depth_l1_weight_final": 0.01,
+        "random_background": false,
+        "optimizer_type": "default"
+      },
+      "pipeline": {
+        "convert_SHs_python": false,
+        "compute_cov3D_python": false,
+        "debug": false,
+        "antialiasing": false
+      },
+      "observed_evaluation_iterations": [
+        500,
+        1000,
+        2000,
+        5000,
+        10000
+      ],
+      "saved_model_iterations": [
+        10000
+      ],
+      "environment": {
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1",
+        "accelerated_rasterizer": false,
+        "fused_ssim": false
+      }
+    },
+    {
+      "id": "comparison-20261212--code-02-taming-3dgs--run-2000",
+      "source_run": "comparison-20261212/code-02-taming-3dgs/run-2000",
+      "original_run_info_sha256": "4327bc30525758c388406eb1c111de2c6ee3efbceb7fb700d3a7cf5ab45e52cb",
+      "code_version": "code-02-taming-3dgs",
+      "source_sha256": "74816fc7448a4084cbb4499770b88e1df6f3405f98c714f189bc090293a5eb15",
+      "seed": 0,
+      "seed_source": "training/<code>/utils/general_utils.py:safe_state",
+      "model": {
+        "sh_degree": 3,
+        "source_path": "{dataset_path}",
+        "model_path": "{output_path}",
+        "images": "images",
+        "depths": "",
+        "resolution": 4,
+        "white_background": false,
+        "train_test_exp": false,
+        "data_device": "cpu",
+        "eval": true
+      },
+      "optimization": {
+        "iterations": 2000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 0.0000016,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 30000,
+        "feature_lr": 0.0025,
+        "opacity_lr": 0.025,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "exposure_lr_init": 0.01,
+        "exposure_lr_final": 0.001,
+        "exposure_lr_delay_steps": 0,
+        "exposure_lr_delay_mult": 0,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "densification_interval": 100,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 15000,
+        "densify_grad_threshold": 0.0002,
+        "depth_l1_weight_init": 1,
+        "depth_l1_weight_final": 0.01,
+        "random_background": false,
+        "optimizer_type": "sparse_adam"
+      },
+      "pipeline": {
+        "convert_SHs_python": false,
+        "compute_cov3D_python": false,
+        "debug": false,
+        "antialiasing": false
+      },
+      "observed_evaluation_iterations": [
+        500,
+        1000,
+        2000
+      ],
+      "saved_model_iterations": [
+        2000
+      ],
+      "environment": {
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1",
+        "accelerated_rasterizer": true,
+        "fused_ssim": true
+      }
+    },
+    {
+      "id": "comparison-20261212--code-02-taming-3dgs--run-10000",
+      "source_run": "comparison-20261212/code-02-taming-3dgs/run-10000",
+      "original_run_info_sha256": "20c78bc9a2e170a38b7a8c7c410ac59f16479123fbcc9e342da5b0ad53bbd7bc",
+      "code_version": "code-02-taming-3dgs",
+      "source_sha256": "74816fc7448a4084cbb4499770b88e1df6f3405f98c714f189bc090293a5eb15",
+      "seed": 0,
+      "seed_source": "training/<code>/utils/general_utils.py:safe_state",
+      "model": {
+        "sh_degree": 3,
+        "source_path": "{dataset_path}",
+        "model_path": "{output_path}",
+        "images": "images",
+        "depths": "",
+        "resolution": 4,
+        "white_background": false,
+        "train_test_exp": false,
+        "data_device": "cpu",
+        "eval": true
+      },
+      "optimization": {
+        "iterations": 10000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 0.0000016,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 30000,
+        "feature_lr": 0.0025,
+        "opacity_lr": 0.025,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "exposure_lr_init": 0.01,
+        "exposure_lr_final": 0.001,
+        "exposure_lr_delay_steps": 0,
+        "exposure_lr_delay_mult": 0,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "densification_interval": 100,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 15000,
+        "densify_grad_threshold": 0.0002,
+        "depth_l1_weight_init": 1,
+        "depth_l1_weight_final": 0.01,
+        "random_background": false,
+        "optimizer_type": "sparse_adam"
+      },
+      "pipeline": {
+        "convert_SHs_python": false,
+        "compute_cov3D_python": false,
+        "debug": false,
+        "antialiasing": false
+      },
+      "observed_evaluation_iterations": [
+        500,
+        1000,
+        2000,
+        5000,
+        10000
+      ],
+      "saved_model_iterations": [
+        10000
+      ],
+      "environment": {
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1",
+        "accelerated_rasterizer": true,
+        "fused_ssim": true
+      }
+    },
+    {
+      "id": "lr-schedule-20261212--code-02-taming-3dgs--exponential-seed0",
+      "source_run": "lr-schedule-20261212/code-02-taming-3dgs/exponential-seed0",
+      "original_run_info_sha256": "e91a28f994c29af2adccb31c666e9d742c65c6954c61646bf822e40d96cca9b0",
+      "code_version": "code-02-taming-3dgs",
+      "source_sha256": "4157d30455a77194f5bd815999eec9323009d21a950c44eb507701b588d8f1c7",
+      "seed": 0,
+      "seed_source": "training/<code>/utils/general_utils.py:safe_state",
+      "model": {
+        "sh_degree": 3,
+        "source_path": "{dataset_path}",
+        "model_path": "{output_path}",
+        "images": "images",
+        "depths": "",
+        "resolution": 4,
+        "white_background": false,
+        "train_test_exp": false,
+        "data_device": "cpu",
+        "eval": true
+      },
+      "optimization": {
+        "iterations": 10000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 0.0000016,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 30000,
+        "position_lr_schedule": "exponential",
+        "position_lr_warmup_steps": 1000,
+        "position_lr_hold_steps": 2000,
+        "position_lr_start_mult": 0.1,
+        "feature_lr": 0.0025,
+        "opacity_lr": 0.025,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "exposure_lr_init": 0.01,
+        "exposure_lr_final": 0.001,
+        "exposure_lr_delay_steps": 0,
+        "exposure_lr_delay_mult": 0,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "densification_interval": 100,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 15000,
+        "densify_grad_threshold": 0.0002,
+        "depth_l1_weight_init": 1,
+        "depth_l1_weight_final": 0.01,
+        "random_background": false,
+        "optimizer_type": "sparse_adam"
+      },
+      "pipeline": {
+        "convert_SHs_python": false,
+        "compute_cov3D_python": false,
+        "debug": false,
+        "antialiasing": false
+      },
+      "observed_evaluation_iterations": [
+        500,
+        1000,
+        2000,
+        3000,
+        5000,
+        7000,
+        10000
+      ],
+      "saved_model_iterations": [
+        10000
+      ],
+      "environment": {
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1",
+        "accelerated_rasterizer": true,
+        "fused_ssim": true,
+        "rasterizer_build": {
+          "source_sha256": "7a0e7d265b50cdf647054b01d3ac003bc3be6b8d468986e11e413f6384246fee",
+          "glm_commit": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+          "cuda_home": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4",
+          "binary_sha256": "2f23cac7474e9ad9dafb06cabfb99a3a33f56e049cf2f1a7b09c3b2128fdafb3"
+        },
+        "fused_ssim_build": {
+          "source_sha256": "7f9aa2d533bc29cae1dce07127f11346a8f3475771bbc9d996a6e3d11f8ffb53",
+          "cuda_home": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4",
+          "binary_sha256": "bbaa550e768dae3953f48b99cd3bcea816330907525d0a886718ea5738312335"
+        }
+      }
+    },
+    {
+      "id": "lr-schedule-20261212--code-02-taming-3dgs--warmup-hold-decay-seed0",
+      "source_run": "lr-schedule-20261212/code-02-taming-3dgs/warmup-hold-decay-seed0",
+      "original_run_info_sha256": "d8e06d517d1caa46661933e47ec72416b8e291ce8bdc45be050a4340eed84090",
+      "code_version": "code-02-taming-3dgs",
+      "source_sha256": "4157d30455a77194f5bd815999eec9323009d21a950c44eb507701b588d8f1c7",
+      "seed": 0,
+      "seed_source": "training/<code>/utils/general_utils.py:safe_state",
+      "model": {
+        "sh_degree": 3,
+        "source_path": "{dataset_path}",
+        "model_path": "{output_path}",
+        "images": "images",
+        "depths": "",
+        "resolution": 4,
+        "white_background": false,
+        "train_test_exp": false,
+        "data_device": "cpu",
+        "eval": true
+      },
+      "optimization": {
+        "iterations": 10000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 0.0000016,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 30000,
+        "position_lr_schedule": "warmup_hold_decay",
+        "position_lr_warmup_steps": 1000,
+        "position_lr_hold_steps": 2000,
+        "position_lr_start_mult": 0.1,
+        "feature_lr": 0.0025,
+        "opacity_lr": 0.025,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "exposure_lr_init": 0.01,
+        "exposure_lr_final": 0.001,
+        "exposure_lr_delay_steps": 0,
+        "exposure_lr_delay_mult": 0,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "densification_interval": 100,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 15000,
+        "densify_grad_threshold": 0.0002,
+        "depth_l1_weight_init": 1,
+        "depth_l1_weight_final": 0.01,
+        "random_background": false,
+        "optimizer_type": "sparse_adam"
+      },
+      "pipeline": {
+        "convert_SHs_python": false,
+        "compute_cov3D_python": false,
+        "debug": false,
+        "antialiasing": false
+      },
+      "observed_evaluation_iterations": [
+        500,
+        1000,
+        2000,
+        3000,
+        5000,
+        7000,
+        10000
+      ],
+      "saved_model_iterations": [
+        10000
+      ],
+      "environment": {
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1",
+        "accelerated_rasterizer": true,
+        "fused_ssim": true,
+        "rasterizer_build": {
+          "source_sha256": "7a0e7d265b50cdf647054b01d3ac003bc3be6b8d468986e11e413f6384246fee",
+          "glm_commit": "5c46b9c07008ae65cb81ab79cd677ecc1934b903",
+          "cuda_home": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4",
+          "binary_sha256": "2f23cac7474e9ad9dafb06cabfb99a3a33f56e049cf2f1a7b09c3b2128fdafb3"
+        },
+        "fused_ssim_build": {
+          "source_sha256": "7f9aa2d533bc29cae1dce07127f11346a8f3475771bbc9d996a6e3d11f8ffb53",
+          "cuda_home": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4",
+          "binary_sha256": "bbaa550e768dae3953f48b99cd3bcea816330907525d0a886718ea5738312335"
+        }
+      }
+    }
+  ]
+}

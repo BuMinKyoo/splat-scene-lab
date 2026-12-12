@@ -1,5 +1,5 @@
 /captures/
-/data/
+/data/*
 /output/
 /training/code-01-baseline/output/
 /training/code-02-taming-3dgs/output/
@@ -8,3 +8,22 @@ __pycache__/
 *.splat
 *.spz
 *.ksplat
+
+# Preserved COLMAP inputs; generated data and training outputs remain ignored.
+!/data/room01-sift4000/
+/data/room01-sift4000/*
+!/data/room01-sift4000/README.md
+!/data/room01-sift4000/manifest.json
+!/data/room01-sift4000/split.json
+!/data/room01-sift4000/run-options.json
+!/data/room01-sift4000/images/
+/data/room01-sift4000/images/*
+!/data/room01-sift4000/images/*.jpg
+!/data/room01-sift4000/sparse/
+/data/room01-sift4000/sparse/*
+!/data/room01-sift4000/sparse/0/
+/data/room01-sift4000/sparse/0/*
+!/data/room01-sift4000/sparse/0/cameras.bin
+!/data/room01-sift4000/sparse/0/images.bin
+!/data/room01-sift4000/sparse/0/points3D.bin
+!/data/room01-sift4000/sparse/0/points3D.ply
